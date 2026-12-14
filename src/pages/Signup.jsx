@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import PasswordInput from '../components/PasswordInput'
 
 export default function Signup() {
   const { session, loading } = useAuth()
@@ -56,10 +57,10 @@ export default function Signup() {
         <input id="email" type="email" autoComplete="email"
           value={email} onChange={(e) => setEmail(e.target.value)} />
         <label htmlFor="password">Password</label>
-        <input id="password" type="password" autoComplete="new-password"
+        <PasswordInput id="password" autoComplete="new-password"
           value={password} onChange={(e) => setPassword(e.target.value)} />
         <label htmlFor="confirm">Confirm password</label>
-        <input id="confirm" type="password" autoComplete="new-password"
+        <PasswordInput id="confirm" autoComplete="new-password"
           value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         {error && <p role="alert" className="error">{error}</p>}
         {info && <p role="status">{info}</p>}

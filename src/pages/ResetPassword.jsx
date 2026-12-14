@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import PasswordInput from '../components/PasswordInput'
 
 export default function ResetPassword() {
   const { session, loading } = useAuth()
@@ -38,10 +39,10 @@ export default function ResetPassword() {
       <h1>Choose a new password</h1>
       <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="password">New password</label>
-        <input id="password" type="password" autoComplete="new-password"
+        <PasswordInput id="password" autoComplete="new-password"
           value={password} onChange={(e) => setPassword(e.target.value)} />
         <label htmlFor="confirm">Confirm password</label>
-        <input id="confirm" type="password" autoComplete="new-password"
+        <PasswordInput id="confirm" autoComplete="new-password"
           value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         {error && <p role="alert" className="error">{error}</p>}
         <button disabled={busy}>{busy ? 'Saving…' : 'Update password'}</button>
